@@ -4,8 +4,6 @@
 
   const DATA = window.DMD_DATA;
   const SOURCES = [
-    { key: 'ktc', ...DATA.sources.ktc },
-    { key: 'fp', ...DATA.sources.fp },
     { key: 'fc', ...DATA.sources.fc },
     { key: 'esp', ...DATA.sources.esp },
     { key: 'slp', ...DATA.sources.slp },
@@ -20,14 +18,14 @@
   const $ = (id) => document.getElementById(id);
 
   // ================= SETUP SCREEN =================
-  let selectedSource = 'ktc';
+  let selectedSource = 'fc';
 
   function initSetup() {
     $('data-badge').textContent =
       `Rankings updated ${DATA.generated} · ${DATA.players.length} players`;
 
     const grid = $('source-grid');
-    const cards = [...SOURCES, { key: 'mix', name: 'Mixed', real: null, note: 'Each CPU team is randomly assigned one of the four sources.' }];
+    const cards = [...SOURCES, { key: 'mix', name: 'Mixed', real: null, note: 'Each CPU team is randomly assigned one of the three sources.' }];
     grid.innerHTML = '';
     for (const s of cards) {
       const btn = document.createElement('button');
@@ -229,7 +227,7 @@
   }
 
   function userAutoChoose() {
-    const srcKey = settings.sourceKey === 'mix' ? 'ktc' : settings.sourceKey;
+    const srcKey = settings.sourceKey === 'mix' ? 'fc' : settings.sourceKey;
     let best = null;
     let bestV = -1;
     for (const id of draft.available) {
@@ -284,7 +282,7 @@
   function initViewSourceSelect() {
     const sel = $('view-source');
     sel.innerHTML = SOURCES.map((s) => `<option value="${s.key}">${s.name}</option>`).join('');
-    sel.value = settings.sourceKey === 'mix' ? 'ktc' : settings.sourceKey;
+    sel.value = settings.sourceKey === 'mix' ? 'fc' : settings.sourceKey;
   }
 
   function renderAll() {
@@ -335,7 +333,7 @@
   }
 
   function renderPlayers() {
-    const srcKey = $('view-source').value || 'ktc';
+    const srcKey = $('view-source').value || 'fc';
     const q = $('search-input').value.trim().toLowerCase();
     const tbody = $('player-tbody');
     const userTurn = !draft.done && draft.pickOrder[draft.cur].team === settings.userSlot;
@@ -479,12 +477,12 @@
   function showResults() {
     const totals = [];
     for (let t = 0; t < settings.teams; t++) {
-      const total = draft.rosters[t].reduce((s, id) => s + byId.get(id).vals.ktc, 0);
+      const total = draft.rosters[t].reduce((s, id) => s + byId.get(id).vals.fc, 0);
       totals.push({ t, total });
     }
     totals.sort((a, b) => b.total - a.total);
     const medals = ['🥇', '🥈', '🥉'];
-    let html = '<p style="color:var(--text-dim);font-size:13px;margin-bottom:12px">Rosters ranked by total market value (KTC superflex 0.5 TEP)</p>';
+    let html = '<p style="color:var(--text-dim);font-size:13px;margin-bottom:12px">Rosters ranked by total market value (FantasyCalc superflex, 0.5 TEP adjusted)</p>';
     totals.forEach((row, i) => {
       html += `<div class="grade-row${row.t === settings.userSlot ? ' user-row' : ''}">
         <span>${medals[i] || `${i + 1}.`} <b>${teamName(row.t)}</b></span>
@@ -561,7 +559,7 @@
     $('as-gone-chip').textContent = `Drafted (${assist.drafted.size})`;
 
     // ---- left: searchable list ----
-    const srcKey = $('as-sort').value || 'ktc';
+    const srcKey = $('as-sort').value || 'fc';
     const q = $('as-search').value.trim().toLowerCase();
     const rows = [];
 

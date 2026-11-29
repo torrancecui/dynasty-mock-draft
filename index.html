@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dynasty Mock Draft Simulator</title>
   <!-- bump ?v= on every deploy that changes styles.css or app.js (avoids stale-cache mixes) -->
-  <link rel="stylesheet" href="styles.css?v=20260714a" />
+  <link rel="stylesheet" href="styles.css?v=20261128a" />
 </head>
 <body>
   <!-- ============ SETUP SCREEN ============ -->
@@ -15,6 +15,7 @@
         <h1>🏈 Dynasty Mock Draft</h1>
         <p class="subtitle">Superflex &middot; 0.5 TE Premium &middot; Startup</p>
         <p class="data-badge" id="data-badge"></p>
+        <p class="data-credit">Values from <a href="https://fantasycalc.com" target="_blank" rel="noopener">FantasyCalc.com</a></p>
       </div>
 
       <div class="setup-section">
@@ -70,6 +71,7 @@
       </div>
     </header>
 
+    <p class="data-credit">Values from <a href="https://fantasycalc.com" target="_blank" rel="noopener">FantasyCalc.com</a></p>
     <div class="ticker" id="ticker"></div>
 
     <div class="draft-main">
@@ -131,6 +133,7 @@
         <button id="as-back" class="ghost-btn">Exit</button>
       </div>
     </header>
+    <p class="data-credit">Values from <a href="https://fantasycalc.com" target="_blank" rel="noopener">FantasyCalc.com</a></p>
 
     <div class="draft-main">
       <!-- search & mark panel -->
@@ -175,6 +178,7 @@
     <div class="modal">
       <h2>Draft Complete 🎉</h2>
       <div id="results-body"></div>
+      <p class="data-credit">Values from <a href="https://fantasycalc.com" target="_blank" rel="noopener">FantasyCalc.com</a></p>
       <div class="modal-actions">
         <button id="export-btn" class="ghost-btn">Download CSV</button>
         <button id="results-close" class="ghost-btn">View Draft Room</button>
@@ -183,7 +187,7 @@
     </div>
   </div>
 
-  <script src="rankings-data.js"></script>
-  <script src="app.js?v=20260714b"></script>
+  <script src="rankings-data.js?v=20261128a"></script>
+  <script src="app.js?v=20261128a"></script>
 </body>
 </html>

@@ -514,3 +514,7 @@ td.col-val { color: var(--text-dim); font-variant-numeric: tabular-nums; }
   .col-age, td.col-age, th.col-age { display: none; }
   .col-val, td.col-val, th.col-val { display: none; }
 }
+
+/* FantasyCalc attribution: their terms require it to be visible next to the data */
+.data-credit { margin: 0; padding: 4px 12px; text-align: center; font-size: 13px; color: var(--text-dim); }
+.data-credit a { color: inherit; font-weight: 600; }

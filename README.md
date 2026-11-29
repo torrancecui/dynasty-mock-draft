@@ -16,17 +16,12 @@ node scripts/serve.js        # serves at http://localhost:8642
 ## Features
 
 - **CPU ranking sources** (selectable on the setup screen):
-  - **KeepTradeCut** — LIVE: scraped superflex values with KTC's native 0.5 TE premium (TEP)
-  - **FantasyPros** — LIVE: dynasty superflex expert consensus rankings, with a +9% TE value
-    adjustment applied to approximate 0.5 TE premium (FP doesn't publish a TEP variant)
-  - **FantasyCalc** — LIVE: dynasty 2QB market values computed from real trades
-    (public API), same +9% TE-premium adjustment
-  - **ESPN** — APPROX: ESPN has no machine-readable dynasty SF rankings, so this is a
-    labeled approximation blended from the live sources (35% KTC / 65% FP) with a
-    proven-production lean and deterministic jitter
-  - **Sleeper** — APPROX: Sleeper has no public rankings API; approximation blended
-    60% KTC / 40% FP with a youth/rookie lean
-  - **Mixed** — each CPU team is randomly assigned one of the four sources
+  - **[FantasyCalc](https://fantasycalc.com)** — LIVE: dynasty 2QB market values computed from
+    real trades (public API), with a +9% TE value adjustment to approximate 0.5 TE premium
+  - **ESPN** — APPROX: not ESPN data; FantasyCalc values with a proven-production lean and
+    deterministic jitter
+  - **Sleeper** — APPROX: not Sleeper data; FantasyCalc values with a youth/rookie lean
+  - **Mixed** — each CPU team is randomly assigned one of the three sources
 - League settings: 8/10/12/14 teams, 5–30 rounds, snake / linear / 3rd-round-reversal (default),
   pick your slot or randomize, CPU speed (instant / fast / realistic)
 - Sleeper-style draft room: pick ticker, color-coded draft board, searchable/filterable
@@ -34,7 +29,7 @@ node scripts/serve.js        # serves at http://localhost:8642
 - CPU AI: value-based picks with randomness, per-team positional tendencies, and
   superflex-aware roster construction (every CPU lands 2–3 QBs, capped TE/RB/WR depth)
 - Autopick toggle for your own picks
-- End-of-draft summary ranked by total KTC market value + CSV export
+- End-of-draft summary ranked by total FantasyCalc value + CSV export
 - **Draft Assistant mode** — companion for real drafts: mark players as drafted
   (searchable list or one tap in the source columns), see the top available players
   according to every ranking site side by side, undo/reset, and progress survives
@@ -42,20 +37,25 @@ node scripts/serve.js        # serves at http://localhost:8642
 
 ## Refreshing the rankings
 
-Player data is baked into `rankings-data.js` (generated 2026-07-12). To refresh
-KTC + FantasyPros to today's values:
+Player data is baked into `rankings-data.js`. A daily GitHub Action refreshes it; to do it
+by hand:
 
 ```sh
 node scripts/build-data.js
 ```
 
-This re-scrapes both sites, re-derives the ESPN/Sleeper approximations, and
-rewrites `rankings-data.js`. If either site changes its page structure, the
-script fails loudly rather than writing bad data.
+If the API response looks wrong, the script fails loudly rather than writing bad data.
+
+## Data terms
+
+All values come from [FantasyCalc](https://fantasycalc.com) under its
+[terms of use](https://fantasycalc.com/terms-of-usage): free for sites under 1,000 monthly
+active users, a visible link to FantasyCalc on every screen showing the data, only the
+`/values/current` endpoint, refreshed at most once every three hours.
 
 ## Files
 
 - `index.html` / `styles.css` / `app.js` — the app (no dependencies)
-- `rankings-data.js` — generated player pool (574 players incl. 2026 rookies)
+- `rankings-data.js` — generated player pool
 - `scripts/build-data.js` — data pipeline (fetch + merge + rank)
 - `scripts/serve.js` — tiny static server for local play
